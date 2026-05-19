@@ -7,14 +7,61 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha256-pdY4ejLKO67E0CM2tbPtq1DJ3VGDVVdqAR6j3ZwdiE4=" crossorigin="anonymous">
     <title>BootFront</title>
+    <style>
+        /* Background */
+
+        body {
+            background-color: black;
+            background-image: url('img/bg-01.png');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* Links do footer */
+
+        body>footer a {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        body>footer a:hover {
+            color: orange;
+        }
+
+        /* Remover marcadores da lista de links do footer */
+
+        body>footer ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        body>main {
+            background-color: rgba(255, 255, 255, .95);
+        }
+
+        .template-aside {
+            background-color: #e3e3e3;
+        }
+
+        @media screen and (min-width: 768px) {
+            .template-aside {
+                max-width: 220px;
+            }
+        }
+    </style>
 </head>
 
-<body>
+<body class="vh-100 d-flex flex-column">
+
+    <a id="top"></a>
 
     <header class="bg-dark fixed-top">
-        <nav class="container navbar navbar-expand-sm navbar-dark bg-dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="javascript:void(0)">
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
                     <h1 class="m-0 fs-4">Boot<i class="bi bi-bootstrap text-warning m-1"></i>Front</h1>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
@@ -23,28 +70,30 @@
                 <div class="collapse navbar-collapse" id="mynavbar">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="javascript:void(0)">Ínicio</a>
+                            <a class="nav-link" href="index.html">Ínicio</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="javascript:void(0)">Lista</a>
+                            <a class="nav-link" href="list.html">Lista</a>
                         </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Sobre</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Faça Contato</a></li>
-                                <li><a class="dropdown-item" href="#">Sobre o Site</a></li>
-                                <li><a class="dropdown-item" href="#">Sobre o Autor</a></li>
+                                <li><a class="dropdown-item" href="contacts.html">Faça Contato</a></li>
+                                <li><a class="dropdown-item" href="about-site.html">Sobre o Site</a></li>
+                                <li><a class="dropdown-item" href="about-author.html">Sobre o Autor</a></li>
                                 <li>
                                     <hr class="dropdown-divider">
                                 </li>
-                                <li><a class="dropdown-item" href="#">Políticas de Privacidade</a></li>
+                                <li><a class="dropdown-item" href="privacy.html">Políticas de Privacidade</a></li>
                             </ul>
                         </li>
                     </ul>
-                    <form class="d-flex mt-2 mt-sm-0">
+
+                    <!-- Premita o envio somente se o campo for preenchido com pelo menos 2 caracteres -->
+                    <form action="search/" method="get" class="d-flex mt-2 mt-sm-0">
                         <div class="input-group">
-                            <input class="form-control" type="search" placeholder="Pesquisar...">
-                            <button class="btn btn-primary" type="button"><i class="bi bi-search"></i></button>
+                            <input class="form-control" type="search" placeholder="Pesquisar..." name="q" required minlength="2">
+                            <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
                         </div>
                     </form>
                 </div>
@@ -52,29 +101,110 @@
         </nav>
     </header>
 
-    <main class="pt-4 mt-5">
+    <main class="container pt-4 mt-5 d-flex flex-column flex-md-row flex-grow-1">
 
-        <section>
+        <section class="p-3 flex-grow-1">
             <h2>Título</h2>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit accusantium placeat asperiores dolorem possimus enim reprehenderit autem non? Ad reiciendis obcaecati autem sed enim odio recusandae odit perspiciatis vel nam!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed omnis iste ipsum vel impedit magnam recusandae ut aperiam explicabo ex praesentium perferendis repudiandae cupiditate, voluptatibus saepe facilis facere nisi assumenda.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed omnis iste ipsum vel impedit magnam recusandae ut aperiam explicabo ex praesentium perferendis repudiandae cupiditate, voluptatibus saepe facilis facere nisi assumenda.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed omnis iste ipsum vel impedit magnam recusandae ut aperiam explicabo ex praesentium perferendis repudiandae cupiditate, voluptatibus saepe facilis facere nisi assumenda.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed omnis iste ipsum vel impedit magnam recusandae ut aperiam explicabo ex praesentium perferendis repudiandae cupiditate, voluptatibus saepe facilis facere nisi assumenda.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed omnis iste ipsum vel impedit magnam recusandae ut aperiam explicabo ex praesentium perferendis repudiandae cupiditate, voluptatibus saepe facilis facere nisi assumenda.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed omnis iste ipsum vel impedit magnam recusandae ut aperiam explicabo ex praesentium perferendis repudiandae cupiditate, voluptatibus saepe facilis facere nisi assumenda.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed omnis iste ipsum vel impedit magnam recusandae ut aperiam explicabo ex praesentium perferendis repudiandae cupiditate, voluptatibus saepe facilis facere nisi assumenda.</p>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed omnis iste ipsum vel impedit magnam recusandae ut aperiam explicabo ex praesentium perferendis repudiandae cupiditate, voluptatibus saepe facilis facere nisi assumenda.</p>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed omnis iste ipsum vel impedit magnam recusandae ut aperiam explicabo ex praesentium perferendis repudiandae cupiditate, voluptatibus saepe facilis facere nisi assumenda.</p>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed omnis iste ipsum vel impedit magnam recusandae ut aperiam explicabo ex praesentium perferendis repudiandae cupiditate, voluptatibus saepe facilis facere nisi assumenda.</p>
         </section>
 
-        <aside>Conteúdo Complementar</aside>
+        <aside class="template-aside flex-md-shrink-0 p-3 mb-3 rounded shadow-sm">
+            <h3>Conteúdo Complementar</h3>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem adipisci eaque at suscipit quisquam officiis molestiae aliquid! Minus quis tempore omnis corporis ipsam!
+        </aside>
 
     </main>
 
-    <footer>
-        Meu Footer
+    <footer class="bg-dark text-light">
+        <div class="container d-flex justify-content-between justify-content-sm-around p-3">
+
+            <div>
+                <h4>Redes Sociais</h4>
+                <ul>
+                    <li>
+                        <a href="https://instragram.com" target="_blank">
+                            <i class="bi bi-instagram"></i> <span>Instagram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://facebook.com" target="_blank">
+                            <i class="bi bi-facebook"></i> <span>Facebook</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://linkedin.com" target="_blank">
+                            <i class="bi bi-linkedin"></i> <span>LinkedIn</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://youtube.com" target="_blank">
+                            <i class="bi bi-youtube"></i> <span>Youtube</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="d-none d-sm-block">
+                <h4>Parceiros</h4>
+                <ul>
+                    <li>
+                        <a href="#coca-cola">
+                            <i class="bi bi-person-heart"></i> <span>Coca-cola</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#maquidonalds">
+                            <i class="bi bi-person-heart"></i> <span>MacDonalds</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#Burguerquing">
+                            <i class="bi bi-person-heart"></i> <span>BurgerKing</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#pepici">
+                            <i class="bi bi-person-heart"></i> <span>Pepsi</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Acesso Rápido</h4>
+                <ul>
+                    <li>
+                        <a href="contacts.html">
+                            <i class="bi bi-chat-text-fill"></i> <span>Faça contato</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="about-site.html">
+                            <i class="bi bi-info-circle-fill"></i> <span>Sobre o Site</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="about-author.html">
+                            <i class="bi bi-person-badge"></i> <span>Sobre os autores</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="privacy.html">
+                            <i class="bi bi-person-fill-lock"></i> <span>Sua privacidade</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="container d-flex justify-content-between align-items-center border-top">
+            <a href="index.html"><i class="bi bi-house-door-fill fs-2"></i></a>
+            <div>&copy; 2026 Joca da Silva</div>
+            <a href="#top"><i class="bi bi-arrow-up-square-fill fs-2"></i></a>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
